@@ -12,7 +12,7 @@
 <nav><a href="./">Home</a><a href="privacy.html">Privacy</a><a href="delete-account.html">Delete account</a><a href="./#support">Support</a><a href="../privacidad.html">Español</a></nav>
 <main>
 <h1>Privacy policy</h1>
-<p class="nota">Last updated: 15 December 2026. This is a translation; if the versions differ, the <a href="../privacidad.html">Spanish version</a> prevails.</p>
+<p class="nota">Last updated: 23 December 2026. This is a translation; if the versions differ, the <a href="../privacidad.html">Spanish version</a> prevails.</p>
 
 <h2>1. Who is responsible</h2>
 <p>The data controller is ISO LabsXXI, the developer of KidsControl365. For any privacy matter, write to <a href="mailto:luixlabx@gmail.com">luixlabx@gmail.com</a>.</p>
@@ -26,7 +26,8 @@
 <li>Account: name, email or Google account, profile photo (if you add one) and emergency phone number (if you add one).</li>
 <li>Their location, only if the adult turns on "Share my location". It is off by default.</li>
 <li>Preferences: which alerts they want and quiet hours.</li>
-<li>Payment: handled by Google Play and RevenueCat. We only receive the plan and its end date, never card details.</li>
+<li>Payment: handled by Google Play. We only receive the plan and its end date, never card details.</li>
+<li>Free trial: we keep a fingerprint of your email (a code calculated from it, not the email itself) so the trial is used only once. It is kept even if you delete the account.</li>
 </ul>
 
 <h3>3.2 About the child (decided and turned on by the adult)</h3>
@@ -35,19 +36,22 @@
 <li><strong>App usage</strong>: which apps are used, for how long and when, and the list of installed apps.</li>
 <li><strong>Visited websites, searches and YouTube videos</strong>, if the adult turns on history, and websites or searches blocked by the filter. For this, the accessibility service reads the browser address bar and the YouTube search and video title.</li>
 <li><strong>Calls</strong>: calls blocked by the call filter (number and time).</li>
+<li><strong>Emergency calls</strong>: if the child's phone calls an emergency number, the adults may get an alert with the number, the time and the last location. The conversation is not listened to or recorded.</li>
 <li><strong>WhatsApp</strong>: who messages or calls the child on WhatsApp (name and time, taken from notifications), never the text.</li>
 <li><strong>Contacts</strong> on the child's phone (name and number), so the adult can choose allowed numbers.</li>
 <li><strong>Risk alerts in messages</strong>, if the adult turns them on: the child's phone reads chats in messaging apps (what is on screen and what the child types, through the accessibility service) and their notifications, and analyses them on the phone itself. Only the app name and the type of risk (bullying, self-harm, sexual content, drugs or violence) reach the server, never the text.</li>
+<li><strong>Alerts in AI chats</strong>, if the adult turns them on (off by default): the accessibility service reads what the child types and the visible replies in supported AI apps, and their notifications are also analysed. Everything is analysed on the phone itself. No phrases, summaries or screenshots are stored or sent, not even to another AI. The adult only receives the app and the type of risk.</li>
 <li><strong>Covering sensitive images</strong>, if the adult turns it on: the child's phone checks the screen with a detector that runs on the phone itself. If it detects nudity, it covers it and only the app name reaches the server. Images are never stored or sent.</li>
 <li><strong>Audio</strong>: a few seconds of recording when SOS is pressed, and the "Listen" feature if the adult uses it.</li>
 <li><strong>Screenshot</strong> of the child's screen when the adult taps "View screen".</li>
 <li><strong>Phone status</strong>: battery, permissions, attempts to remove the protection, and detected falls or crashes.</li>
 <li><strong>Technical data</strong>: phone model and system, active permissions and a diagnostic log to fix errors.</li>
+<li><strong>Watch</strong> (Wear OS), if the adult links one to the child: its location, its battery, SOS alerts with a few seconds of audio and the messages sent from it.</li>
 </ul>
 
 <h3>3.3 About everyone</h3>
 <ul>
-<li>Family chat messages: text, voice notes, hearts and stickers.</li>
+<li>Family chat messages. Text and voice notes are end-to-end encrypted: only the family's phones can read them, we cannot. Hearts and stickers do not have this encryption.</li>
 <li>Messages with KidsControl365 support.</li>
 </ul>
 
@@ -72,14 +76,15 @@
 <table>
 <tr><th>Data</th><th>Period</th></tr>
 <tr><td>Screenshots and "Listen" recordings</td><td>24 hours</td></tr>
-<tr><td>Locations</td><td>24 hours (free plan) or 30 days (paid plan)</td></tr>
+<tr><td>Locations</td><td>30 days. On the free plan the app does not show the history, but it is still kept in case you return to a paid plan</td></tr>
 <tr><td>Visited websites and app usage times</td><td>30 days</td></tr>
 <tr><td>Technical diagnostic log</td><td>14 days</td></tr>
 <tr><td>Strong signals</td><td>30 days</td></tr>
 <tr><td>Alerts, arrivals and departures, trips, daily app usage and calls</td><td>90 days</td></tr>
 <tr><td>SOS audio and voice notes</td><td>Deleted the day after their alert or message is deleted</td></tr>
 <tr><td>Family chat</td><td>1 year</td></tr>
-<tr><td>Account and settings</td><td>As long as you keep the account. Deleting it deletes all its data.</td></tr>
+<tr><td>Email fingerprint for the free trial</td><td>For as long as the service exists, so the trial is not repeated</td></tr>
+<tr><td>Account and settings</td><td>As long as you keep the account. Deleting it deletes all its data, except the free trial fingerprint.</td></tr>
 </table>
 
 <h2>6. Who else processes it</h2>
@@ -89,7 +94,9 @@
 <tr><td>Supabase</td><td>Database, accounts and storage (servers in the European Union)</td></tr>
 <tr><td>Google (Firebase Cloud Messaging)</td><td>Sending notifications</td></tr>
 <tr><td>Google (Maps)</td><td>Showing the map</td></tr>
-<tr><td>Google Play and RevenueCat</td><td>Subscription billing</td></tr>
+<tr><td>Google (Roads and Routes)</td><td>Drawing a trip along the streets when the adult taps "View by streets". It receives the locations of that trip, without names or account data</td></tr>
+<tr><td>OpenStreetMap (Nominatim and Overpass)</td><td>Finding addresses and drawing a trip along the streets. It receives the address you type or the locations of the trip you are viewing, without names or account data, and the IP address of the adult's phone</td></tr>
+<tr><td>Google Play</td><td>Subscription billing</td></tr>
 </table>
 <p>If any data leaves the European Economic Area, the transfer relies on the mechanisms provided by the GDPR, such as the EU-US Data Privacy Framework or standard contractual clauses.</p>
 
