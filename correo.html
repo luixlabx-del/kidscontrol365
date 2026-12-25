@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>KidsControl365 · Correo</title>
+<style>body{font:18px/1.5 system-ui;color:#163246;max-width:28em;margin:10vh auto;padding:1em}button{background:#145ba3;color:white;padding:1em;border:0;border-radius:12px;font:inherit}</style>
+<h1>KidsControl365</h1>
+<p id="info">Enlace no válido.</p>
+<form hidden method="post">
+  <input type="hidden" name="op"><input type="hidden" name="token">
+  <button>Confirmar</button>
+</form>
+<script>
+  const preferred = new URLSearchParams(location.search).get('lang') || navigator.language || 'en';
+  const code = preferred.trim().toLowerCase().split('-')[0];
+  const lang = ['es','en','pt','fr','de','it'].includes(code) ? code : 'en';
+  document.documentElement.lang = lang;
+  const tr = (es, en, pt, fr, de, it) => ({es, en, pt, fr, de, it})[lang];
+  const params = new URLSearchParams(location.hash.slice(1));
+  history.replaceState(null, '', location.pathname);
+  const op = params.get('op'), token = params.get('token'), host = params.get('host');
+  document.title = 'KidsControl365 · ' + tr('Correo', 'Email', 'E-mail', 'E-mail', 'E-Mail', 'Email');
+  document.querySelector('#info').textContent = tr('Enlace no válido.', 'Invalid link.', 'Ligação inválida.', 'Lien non valide.', 'Ungültiger Link.', 'Link non valido.');
+  document.querySelector('button').textContent = tr('Confirmar', 'Confirm', 'Confirmar', 'Confirmer', 'Bestätigen', 'Conferma');
+  const forms = {
+    accept: tr('¿Aceptas recibir avisos SOS como contacto de emergencia?', 'Do you agree to receive SOS alerts as an emergency contact?', 'Aceita receber avisos SOS como contacto de emergência?', 'Acceptes-tu de recevoir des alertes SOS en tant que contact d’urgence ?', 'Möchtest du als Notfallkontakt SOS-Hinweise erhalten?', 'Accetti di ricevere avvisi SOS come contatto di emergenza?'),
+    remove: tr('¿Quieres dejar de ser contacto de emergencia?', 'Do you want to stop being an emergency contact?', 'Quer deixar de ser contacto de emergência?', 'Veux-tu cesser d’être contact d’urgence ?', 'Möchtest du dich als Notfallkontakt abmelden?', 'Vuoi smettere di essere un contatto di emergenza?'),
+    stop: tr('¿Quieres dejar de recibir informes semanales?', 'Do you want to unsubscribe from weekly reports?', 'Quer deixar de receber relatórios semanais?', 'Veux-tu te désabonner des rapports hebdomadaires ?', 'Möchtest du die Wochenberichte abbestellen?', 'Vuoi smettere di ricevere i rapporti settimanali?')
+  };
+  if (Object.hasOwn(forms,op) && /^[a-z0-9]+\.supabase\.co$/.test(host) && /^[a-f0-9-]{36}$/.test(token)) {
+    const form = document.forms[0];
+    document.getElementById('info').textContent = forms[op];
+    form.action = 'https://' + host + '/functions/v1/mail-action?lang=' + lang;
+    form.elements.op.value = op;
+    form.elements.token.value = token;
+    form.hidden = false;
+  }
+</script>
+</html>
